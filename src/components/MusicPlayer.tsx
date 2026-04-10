@@ -47,30 +47,13 @@ export default function MusicPlayer({
     <div className="fixed bottom-6 right-6 z-50">
       <audio ref={audioRef} src={musicFile} loop />
 
-      {/* Pulsing hearts background effect */}
+      {/* Subtle pulsing effect when playing */}
       {isPlaying && (
-        <>
-          <motion.div
-            className="absolute inset-0 rounded-full bg-rose-200/30"
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 0, 0.5] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
-          {[...Array(3)].map((_, i) => (
-            <motion.div
-              key={`pulse-${i}`}
-              className="absolute inset-0 rounded-full border-2 border-rose-300"
-              animate={{
-                scale: [1, 1.3 * (i + 1), 1.5 * (i + 1)],
-                opacity: [1, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                delay: i * 0.3,
-                repeat: Infinity,
-              }}
-            />
-          ))}
-        </>
+        <motion.div
+          className="absolute inset-0 rounded-full bg-rose-200/20"
+          animate={{ scale: [1, 1.3, 1], opacity: [0.6, 0, 0.6] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        />
       )}
 
       <motion.button
@@ -89,8 +72,8 @@ export default function MusicPlayer({
             <Play size={24} className="ml-1" />
             <motion.div
               className="absolute -top-1 -right-1"
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ repeat: Infinity, duration: 2 }}
+              animate={{ scale: [1, 1.15, 1] }}
+              transition={{ repeat: Infinity, duration: 2.5 }}
             >
               <Music size={12} className="text-rose-400" />
             </motion.div>
