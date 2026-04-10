@@ -75,7 +75,12 @@ export default function Envelope({ onOpen }: { onOpen: () => void }) {
                 scale: hoverEnvelope ? 1.1 : 1,
               }}
               transition={{
-                rotate: { delay: 1, duration: 4, repeat: Infinity, ease: "linear" },
+                rotate: {
+                  delay: 1,
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "linear",
+                },
                 scale: { duration: 0.3 },
               }}
               className="absolute -bottom-5 right-8 w-14 h-14 bg-gradient-to-br from-rose-500 to-rose-600 rounded-full flex items-center justify-center shadow-lg border-4 border-white"
